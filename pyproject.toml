@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pymc-esic"
+version = "0.1.0"
+description = "Inferência Bayesiana para dados de Estimação em amostras com delineamento complexo usando PyMC"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["bayesian", "survey", "complex-sampling", "pymc", "statistics"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+    "pymc>=5.0",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "arviz>=0.16",
+    "pytensor>=2.18",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "jupyter",
+    "matplotlib",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pymc_esic*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
